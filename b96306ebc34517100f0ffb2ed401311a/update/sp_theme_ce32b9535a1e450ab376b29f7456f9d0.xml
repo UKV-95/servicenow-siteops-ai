@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>
+$brand-primary: #F59E0B !default;
+$brand-success: #16A34A !default;
+$brand-warning: #F59E0B !default;
+$brand-danger: #DC2626 !default;
+$body-bg: #F8FAFC !default;
+$text-color: #1E293B !default;
+$link-color: #1D4ED8 !default;
+
+$btn-primary-bg: #F59E0B !default;
+$btn-primary-border: #D97706 !default;
+$btn-primary-color: #1E293B !default;
+
+$navbar-inverse-bg: #1E293B !default;
+$navbar-inverse-border: #0F172A !default;
+$navbar-inverse-color: #F8FAFC !default;
+$navbar-inverse-link-color: #F8FAFC !default;
+$navbar-inverse-link-hover-color: #F59E0B !default;
+$navbar-inverse-link-hover-bg: transparent !default;
+$navbar-inverse-link-active-color: #F59E0B !default;
+$navbar-inverse-link-active-bg: #0F172A !default;
+$navbar-inverse-brand-color: #F8FAFC !default;
+$navbar-inverse-brand-hover-color: #F59E0B !default;
+$navbar-inverse-toggle-border-color: #F59E0B !default;
+$navbar-inverse-toggle-icon-bar-bg: #F8FAFC !default;
+$navbar-inverse-toggle-hover-bg: #0F172A !default;
+$sp-navbar-divider-color: #F59E0B !default;
+$sp-navbar-bottom-width: 0.25rem !default;
+$sp-navbar-toggle-border-color: #F59E0B !default;
+</css_variables>
+        <footer/>
+        <footer_fixed>false</footer_fixed>
+        <header display_value="Stock Header">bf5ec2f2cb10120000f8d856634c9c0c</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>SiteOps AI Theme</name>
+        <navbar_fixed>false</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:17:57</sys_created_on>
+        <sys_id>ce32b9535a1e450ab376b29f7456f9d0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOps AI Theme</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sp_theme_ce32b9535a1e450ab376b29f7456f9d0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:17:57</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=ce32b9535a1e450ab376b29f7456f9d0"/>
+</record_update>

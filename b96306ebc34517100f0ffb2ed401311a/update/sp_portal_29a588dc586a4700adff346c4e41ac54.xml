@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_portal">
+    <sp_portal action="INSERT_OR_UPDATE">
+        <alternate_portal/>
+        <communication_channels/>
+        <css_variables/>
+        <dark_theme/>
+        <default>false</default>
+        <embeddable_macroponents/>
+        <enable_ais>false</enable_ais>
+        <enable_certificate_based_authentication>false</enable_certificate_based_authentication>
+        <enable_embeddables>false</enable_embeddables>
+        <enable_favorites>false</enable_favorites>
+        <hide_portal_name>true</hide_portal_name>
+        <homepage display_value="siteops_home">d93ed80338e442e08d06a585b1ae6606</homepage>
+        <icon/>
+        <inactive>false</inactive>
+        <kb_knowledge_base/>
+        <kb_knowledge_page/>
+        <login_page display_value="login">6995a144cb11120000f8d856634c9c25</login_page>
+        <logo>a69247b1befadf6bf6df14afb217c322</logo>
+        <logo_alt_text>SiteOps AI</logo_alt_text>
+        <notfound_page display_value="404">3c2c9063cb11020000f8d856634c9c1f</notfound_page>
+        <quick_start_config/>
+        <rtl_enabled>false</rtl_enabled>
+        <sc_catalog/>
+        <sc_catalog_page display_value="sc_home">fe87a11147132100ba13a5554ee490b9</sc_catalog_page>
+        <sc_category_page display_value="sc_category">07261a2147132100ba13a5554ee49092</sc_category_page>
+        <search_application/>
+        <search_results_configuration/>
+        <sp_chat_queue/>
+        <sp_rectangle_menu display_value="SiteOps Header Menu">dc5bc81892ab4acca7e093211886f833</sp_rectangle_menu>
+        <sys_class_name>sp_portal</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:17:56</sys_created_on>
+        <sys_id>29a588dc586a4700adff346c4e41ac54</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>SiteOps AI Portal</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sp_portal_29a588dc586a4700adff346c4e41ac54</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 08:10:03</sys_updated_on>
+        <theme display_value="SiteOps AI Theme">ce32b9535a1e450ab376b29f7456f9d0</theme>
+        <title>SiteOps AI Portal</title>
+        <ts_index_group/>
+        <url_suffix>siteops</url_suffix>
+    </sp_portal>
+    <sys_translated_text action="delete_multiple" query="documentkey=29a588dc586a4700adff346c4e41ac54"/>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>933336</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/svg+xml</content_type>
+        <file_name>logo</file_name>
+        <hash>b35aab754969e3a780053e3eac42f20541d1751188464a1727ecfb37f7d1de2b</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>974</size_bytes>
+        <size_compressed>535</size_compressed>
+        <state>available</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 08:13:32</sys_created_on>
+        <sys_id>a69247b1befadf6bf6df14afb217c322</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>guest</sys_updated_by>
+        <sys_updated_on>2026-12-21 06:22:42</sys_updated_on>
+        <table_name>ZZ_YYsp_portal</table_name>
+        <table_sys_id>29a588dc586a4700adff346c4e41ac54</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAAAw==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="logo" sys_id="a69247b1befadf6bf6df14afb217c322">a69247b1befadf6bf6df14afb217c322</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 08:13:32</sys_created_on>
+        <sys_id>22e2cd73647faf14e667d8534906525d</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>dVNNj9owEL3zK6bugQv5slk+VgQJ0KJF2lUr0apSb4aYxKoTI8dLaH99xwaS7XaXQ2zGb968Nx7P6lMO51JVdUoKa4/3UdQ0TdiwUJs8onEcR4gg0MjMFimhSUygEDIvbEqGQwInKZqlPqckhhjwFFzQaCVSIkvM40byQPGdUEpku98pqaUV+lg/6Vx/k1YJMu8BzKzbgszeO99i5MuxhsVmFnmcz/gUBPDMza974OVOGKz5UmUiAyuRqJG2AA4FNxl+LASBzzFibwG1UgKoBIVeXbFRZ8rtDWImBA5SqZR8Xt9NH+IlidqyjzfaTJfixn3kWBL1P0+BjmE1hWQS3kEyhIQBjd13RUduYcnlCFcE/mzLJA90yv4tY8HILG9L3OS7dO8gSToLnYPpxUDiQB9xL40s39KiceSk4+6ysQftXV9IsXMfUS42UB/xQv5rCKMwhifGQgpJHDLcjlxnUN8tSkMHwM0IlzicXCN03OF81GV3DVv73ysFP7TJylcKrDh7Y0P0gc4Yju5BVzY48FIqDPS3+sXsBWx5VcNXo/uD/lbkWsD3TX/wKNRJWLnngwWOsBrUCApqYeThylLLPzjkFBvv/zbXRo1jLKOEtcIE2I+9rHJ8HCHzc+5EYbBqLUzWi/WqHXGcb3c6fwO6zB9k/o7m/hl4mPMYOZPz3sy90nnvLyqjwvPOAwAA</data>
+        <length>700</length>
+        <position>1</position>
+        <sys_attachment display_value="logo" sys_id="a69247b1befadf6bf6df14afb217c322">a69247b1befadf6bf6df14afb217c322</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 08:13:32</sys_created_on>
+        <sys_id>340862b3139549050e161949ff5f33b4</sys_id>
+    </sys_attachment_doc>
+</record_update>

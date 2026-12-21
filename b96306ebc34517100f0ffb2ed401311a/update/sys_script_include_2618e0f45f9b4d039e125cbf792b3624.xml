@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2352311_siteop_0.SiteOpsSiteAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description>GlideAjax processor returning site details (location, manager, status, open safety issue count) for the Submit Daily Site Log record producer.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>SiteOpsSiteAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var SiteOpsSiteAjax = Class.create();
+SiteOpsSiteAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    getSiteDetails: function () {
+        var empty = {
+            location: '',
+            manager_name: '',
+            status: '',
+            open_safety_count: 0,
+        };
+
+        var siteId = this.getParameter('sysparm_site_id');
+        if (!siteId) {
+            empty.error = 'No site id provided';
+            return JSON.stringify(empty);
+        }
+
+        var site = new GlideRecord('x_2352311_siteop_0_site');
+        if (!site.get(siteId)) {
+            empty.error = 'Site not found';
+            return JSON.stringify(empty);
+        }
+
+        var count = 0;
+        var ga = new GlideAggregate('x_2352311_siteop_0_safetyissue');
+        ga.addQuery('site', siteId);
+        ga.addQuery('active', true);
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) {
+            count = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+        }
+
+        return JSON.stringify({
+            location: site.getValue('location') || '',
+            manager_name: site.getDisplayValue('site_manager') || '',
+            status: site.getDisplayValue('status') || site.getValue('status') || '',
+            open_safety_count: count,
+        });
+    },
+
+    type: 'SiteOpsSiteAjax',
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-15 09:40:57</sys_created_on>
+        <sys_id>2618e0f45f9b4d039e125cbf792b3624</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOpsSiteAjax</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sys_script_include_2618e0f45f9b4d039e125cbf792b3624</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-15 09:40:57</sys_updated_on>
+    </sys_script_include>
+</record_update>

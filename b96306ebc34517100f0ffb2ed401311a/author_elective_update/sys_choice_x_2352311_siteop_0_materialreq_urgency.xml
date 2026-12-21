@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="DELETE" field="urgency" table="x_2352311_siteop_0_materialreq" version="3">
+        <sys_choice_set action="DELETE">
+            <element>urgency</element>
+            <name>x_2352311_siteop_0_materialreq</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-15 09:01:03</sys_created_on>
+            <sys_id>ba34cf2d71be4f0d93b1eadb586f9607</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>urgency</sys_name>
+            <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+            <sys_update_name>sys_choice_x_2352311_siteop_0_materialreq_urgency</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-15 09:01:03</sys_updated_on>
+        </sys_choice_set>
+    </sys_choice>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</application>
+        <file_path/>
+        <instance_id>ef1ce4c3eb411b14cbdefceacad0cd44</instance_id>
+        <instance_name>dev519903</instance_name>
+        <merge_base/>
+        <name>sys_choice_x_2352311_siteop_0_materialreq_urgency</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_choice action="INSERT_OR_UPDATE" field="urgency" table="x_2352311_siteop_0_materialreq" version="3"><sys_choice_set action="INSERT_OR_UPDATE"><element>urgency</element><name>x_2352311_siteop_0_materialreq</name><sys_class_name>sys_choice_set</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-15 09:01:03</sys_created_on><sys_id>ba34cf2d71be4f0d93b1eadb586f9607</sys_id><sys_mod_count>0</sys_mod_count><sys_name>urgency</sys_name><sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package><sys_policy/><sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope><sys_update_name>sys_choice_x_2352311_siteop_0_materialreq_urgency</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-15 09:01:03</sys_updated_on></sys_choice_set></sys_choice></record_update>]]></payload>
+        <payload_hash>-813731640</payload_hash>
+        <record_name>Material Request.Urgency</record_name>
+        <reverted_from/>
+        <source>e53226b7c38597100f0ffb2ed4013131</source>
+        <source_table>sys_update_set</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 05:52:31</sys_created_on>
+        <sys_id>e242e6b7c38597100f0ffb2ed401311e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a27d68d2cd0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 05:52:31</sys_updated_on>
+        <type>Choice list</type>
+        <update_guid>ee42e6b796859710b4369a831c2a011c</update_guid>
+        <update_guid_history>ee42e6b796859710b4369a831c2a011c:-813731640,6e42a6b7a5859710327bc7fac1a6fafd:-346372599,6642a6b7998597102f0fac68bd3426de:-653662999,6a42a6b7208597106a1ec86efdaa97bd:118944040,2ad3ce2fc0451710e440b6b84ca7559a:942160908</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 05:52:32</sys_created_on>
+        <sys_db_object display_value="" name="sys_choice_set">sys_choice_set</sys_db_object>
+        <sys_id>7c163cca54eb4794af24e6394ebd2859</sys_id>
+        <sys_metadata>ba34cf2d71be4f0d93b1eadb586f9607</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>urgency</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_parent display_value="x_2352311_siteop_0_materialreq">63416b3947e7448caf731da93604d1a1</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_scope_delete display_value="">1c820fa4b721454a91ef8baddf2b9499</sys_scope_delete>
+        <sys_update_name>sys_choice_x_2352311_siteop_0_materialreq_urgency</sys_update_name>
+        <sys_update_version display_value="sys_choice_x_2352311_siteop_0_materialreq_urgency">e242e6b7c38597100f0ffb2ed401311e</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 05:52:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_2352311_siteop_0_site</collection>
+        <condition/>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description>Emails the AI-generated morning briefing to the site manager (event parm1). Briefing text is in event parm2.</description>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[--------------------------------------------------------------------------------
+]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>x_2352311_siteop_0.daily_briefing</event_name>
+        <event_parm_1>true</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>event</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<div>
+<p>Good morning ${site_manager.name},</p>
+<p>Here is today's SiteOps briefing for <strong>${name}</strong> (${site_code})<br />Location: ${location}</p>
+<div style="white-space: pre-wrap; border-left: 3px solid #0066cc; padding: 8px 12px;">${event.parm2}</div>
+<p>Total delay hours to date: ${total_delay_hours}</p>
+<p>— SiteOps AI</p>
+</div>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>SiteOps Daily Manager Briefing</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields/>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>false</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Daily Site Briefing – ${name}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 06:11:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3b7cef9b6a084ba1baf3950ca8af7f97</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOps Daily Manager Briefing</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sysevent_email_action_3b7cef9b6a084ba1baf3950ca8af7f97</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 06:11:22</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template/>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+</record_update>

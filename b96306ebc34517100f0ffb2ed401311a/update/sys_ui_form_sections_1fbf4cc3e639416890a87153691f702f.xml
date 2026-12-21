@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="1fbf4cc3e639416890a87153691f702f" sys_domain="global" table="x_2352311_siteop_0_daily_log" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:37</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>545b6af59abf4c4cb5a1df6006086204</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2352311_siteop_0_daily_log" name="x_2352311_siteop_0_daily_log" sys_domain="global" view="Default view">1fbf4cc3e639416890a87153691f702f</sys_ui_form>
+            <sys_ui_section caption="Log Details" display_value="Log Details" name="x_2352311_siteop_0_daily_log" sys_domain="global" view="Default view">c5c1a5f312a44e0383d230cd813e355e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:37</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:37</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4d246e3a95c84bcfa38e9bf72a52b8cc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2352311_siteop_0_daily_log" name="x_2352311_siteop_0_daily_log" sys_domain="global" view="Default view">1fbf4cc3e639416890a87153691f702f</sys_ui_form>
+            <sys_ui_section caption="AI Triage Output" display_value="AI Triage Output" name="x_2352311_siteop_0_daily_log" sys_domain="global" view="Default view">926740f3212a41b583df12bf87e0ef1c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:37</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2352311_siteop_0_daily_log</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-15 09:01:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>1fbf4cc3e639416890a87153691f702f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2352311_siteop_0_daily_log</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+            <sys_update_name>sys_ui_form_sections_1fbf4cc3e639416890a87153691f702f</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-15 09:01:04</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

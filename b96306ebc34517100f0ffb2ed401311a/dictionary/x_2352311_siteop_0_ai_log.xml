@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="b799d83c35984738ba24845b7a9ccc1c" label="AI Execution Log" name="x_2352311_siteop_0_ai_log" type="collection">
+        <element label="Execution Time (ms)" name="execution_time_ms" type="integer"/>
+        <element label="Raw Response" max_length="8000" name="raw_response" type="string"/>
+        <element label="Daily Log" name="daily_log" reference="x_2352311_siteop_0_daily_log" type="reference"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element default="0" label="Gemini Attempts" name="attempts" type="integer"/>
+        <element choice="1" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Success" sequence="0" value="success"/>
+                <element inactive_on_update="false" label="Error" sequence="2" value="error"/>
+                <element inactive_on_update="false" label="Partial" sequence="1" value="partial"/>
+            </choice>
+        </element>
+        <element label="Tools Called" max_length="500" name="tools_called" type="string"/>
+        <element label="Records Created" max_length="1000" name="records_created" type="string"/>
+        <index name="index">
+            <element name="daily_log"/>
+        </index>
+    </element>
+</database>

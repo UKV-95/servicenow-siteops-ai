@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="INSERT_OR_UPDATE">
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field>delay_hours</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>true</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-15 09:41:00</sys_created_on>
+        <sys_id>b9957c4c6b9b4411b7823ae062295d70</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>delay_hours</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sys_ui_policy_action_b9957c4c6b9b4411b7823ae062295d70</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-15 09:41:00</sys_updated_on>
+        <table>x_2352311_siteop_0_daily_log</table>
+        <ui_policy display_value="Show and require Delay Hours when a delay occurred">7df7844a5e3a4a56bfec43c3197efb28</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=b9957c4c6b9b4411b7823ae062295d70"/>
+</record_update>

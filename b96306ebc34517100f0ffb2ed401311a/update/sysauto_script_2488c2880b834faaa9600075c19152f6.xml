@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 08:00:00</entered_time>
+        <max_drift/>
+        <name>SiteOps Daily Manager Briefing</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as/>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period/>
+        <run_start/>
+        <run_time>1970-01-01 08:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[/**
+ * SiteOps Daily Manager Briefing
+ * Runs daily at 08:00 (system timezone). For every active site, generates a Gemini briefing
+ * and fires x_2352311_siteop_0.daily_briefing (parm1 = site manager sys_id, parm2 = briefing text)
+ * which drives the "SiteOps Daily Manager Briefing" email notification.
+ */
+(function () {
+    var EVENT_NAME = 'x_2352311_siteop_0.daily_briefing';
+    var site = new GlideRecord('x_2352311_siteop_0_site');
+    site.addQuery('status', 'active');
+    site.query();
+
+    var orch = new x_2352311_siteop_0.SiteOpsAgentOrchestrator();
+    var sent = 0;
+    var failed = 0;
+
+    while (site.next()) {
+        var name = site.getValue('name');
+        try {
+            var r = orch.generateDailyBriefing(site.getUniqueValue());
+            if (r.status === 'success') {
+                gs.info('[SiteOps Briefing] ' + name + ': ' + r.briefing);
+                var manager = site.getValue('site_manager');
+                if (manager) {
+                    // parm2 is truncated to stay within the sysevent parm field length.
+                    gs.eventQueue(EVENT_NAME, site, manager, String(r.briefing).substring(0, 3900));
+                    sent++;
+                } else {
+                    gs.warn('[SiteOps Briefing] ' + name + ': no site manager set - briefing not emailed.');
+                }
+            } else {
+                failed++;
+                gs.error('[SiteOps Briefing] ' + name + ' failed: ' + r.error);
+            }
+        } catch (e) {
+            failed++;
+            gs.error('[SiteOps Briefing] ' + name + ' exception: ' + (e && e.message ? e.message : e));
+        }
+    }
+
+    gs.info('[SiteOps Briefing] Completed. Events queued: ' + sent + ', failures: ' + failed);
+})();
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 06:11:21</sys_created_on>
+        <sys_id>2488c2880b834faaa9600075c19152f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOps Daily Manager Briefing</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sysauto_script_2488c2880b834faaa9600075c19152f6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 06:11:21</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+    var c = this;
+    c.refreshing = false;
+
+    c.refresh = function () {
+        c.refreshing = true;
+        c.server.update().then(function () {
+            c.refreshing = false;
+        });
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$siteops-navy: #1E293B;
+
+.siteops-logs {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  margin-top: 8px;
+}
+
+.siteops-logs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: $siteops-navy;
+  }
+}
+
+.siteops-refresh:focus {
+  outline: 3px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+.siteops-logs-table {
+  margin-bottom: 0;
+
+  th {
+    color: $siteops-navy;
+    white-space: nowrap;
+  }
+}
+
+.siteops-nowrap {
+  white-space: nowrap;
+}
+
+.siteops-summary {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.label.siteops-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.label.siteops-badge.siteops-badge-processed {
+  // #15803D (darker shade of brand green #16A34A) keeps white text above 4.5:1 contrast
+  background-color: #15803D;
+  color: #FFFFFF;
+}
+
+.label.siteops-badge.siteops-badge-pending {
+  background-color: #F59E0B;
+  color: #1E293B;
+}
+
+.label.siteops-badge.siteops-badge-failed {
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.siteops-empty {
+  padding: 32px 8px;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Shows the 10 most recent daily site logs (ACL-aware) with AI triage status, summary and delay hours.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>siteops_recent_logs</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SiteOps Recent Logs &amp; AI Triage</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    data.logs = [];
+
+    // GlideRecordSecure enforces ACLs so users only see daily logs they are allowed to read.
+    var gr = new GlideRecordSecure('x_2352311_siteop_0_daily_log');
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(10);
+    gr.query();
+
+    while (gr.next()) {
+        data.logs.push({
+            sys_id: gr.getUniqueValue(),
+            number: gr.getValue('number'),
+            site: gr.getDisplayValue('site'),
+            log_date: gr.getDisplayValue('log_date'),
+            ai_status: gr.getValue('ai_status') || '',
+            ai_status_label: gr.getDisplayValue('ai_status'),
+            ai_summary: gr.getValue('ai_summary') || '',
+            delay_hours: gr.getValue('delay_hours')
+        });
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:17:57</sys_created_on>
+        <sys_id>0234aeb327c042b0a4b23d789778c1e5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOps Recent Logs &amp; AI Triage</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sp_widget_0234aeb327c042b0a4b23d789778c1e5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:17:57</sys_updated_on>
+        <template><![CDATA[<section class="panel panel-default siteops-logs" aria-labelledby="siteops-logs-heading">
+  <div class="panel-heading siteops-logs-heading">
+    <h2 id="siteops-logs-heading" class="panel-title">Recent Daily Logs &amp; AI Triage</h2>
+    <button type="button"
+            class="btn btn-default btn-sm siteops-refresh"
+            ng-click="c.refresh()"
+            ng-disabled="c.refreshing"
+            aria-label="Refresh recent daily logs">
+      <i class="fa fa-refresh" ng-class="{'fa-spin': c.refreshing}" aria-hidden="true"></i> Refresh
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped siteops-logs-table">
+      <caption class="sr-only">Ten most recent daily site logs with AI triage status</caption>
+      <thead>
+        <tr>
+          <th scope="col">Number</th>
+          <th scope="col">Site</th>
+          <th scope="col">Log Date</th>
+          <th scope="col">AI Status</th>
+          <th scope="col">AI Summary</th>
+          <th scope="col" class="text-right">Delay (h)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="log in c.data.logs track by log.sys_id">
+          <td>
+            <a ng-href="?id=form&table=x_2352311_siteop_0_daily_log&sys_id={{log.sys_id}}"
+               aria-label="Open daily log {{log.number}}">{{log.number}}</a>
+          </td>
+          <td>{{log.site}}</td>
+          <td class="siteops-nowrap">{{log.log_date}}</td>
+          <td>
+            <span class="label siteops-badge"
+                  ng-class="{
+                    'label-success siteops-badge-processed': log.ai_status === 'processed',
+                    'label-warning siteops-badge-pending': log.ai_status === 'pending',
+                    'label-danger siteops-badge-failed': log.ai_status === 'failed',
+                    'label-default': log.ai_status !== 'processed' && log.ai_status !== 'pending' && log.ai_status !== 'failed'
+                  }">{{log.ai_status_label || 'None'}}</span>
+          </td>
+          <td class="siteops-summary" title="{{log.ai_summary}}">
+            {{log.ai_summary | limitTo: 200}}<span ng-if="log.ai_summary.length > 200">&hellip;</span>
+          </td>
+          <td class="text-right">{{log.delay_hours}}</td>
+        </tr>
+        <tr ng-if="!c.data.logs.length">
+          <td colspan="6" class="text-center text-muted siteops-empty">
+            <i class="fa fa-inbox" aria-hidden="true"></i>
+            No daily logs found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+]]></template>
+    </sp_widget>
+</record_update>

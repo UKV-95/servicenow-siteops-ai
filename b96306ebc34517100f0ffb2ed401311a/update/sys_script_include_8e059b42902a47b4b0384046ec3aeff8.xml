@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2352311_siteop_0.SiteOpsToolRunner</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Executes allowlisted SiteOps AI agent tools (material requests, safety incidents, daily log summary).</description>
+        <mobile_callable>false</mobile_callable>
+        <name>SiteOpsToolRunner</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var SiteOpsToolRunner = Class.create();
+SiteOpsToolRunner.prototype = {
+    MREQ_TABLE: 'x_2352311_siteop_0_materialreq',
+    SFTY_TABLE: 'x_2352311_siteop_0_safetyissue',
+    URGENCY_FIELD: 'material_urgency',
+    // Fallback only, used if no active sys_choice rows are found.
+    DEFAULT_URGENCIES: ['low', 'medium', 'high', 'critical'],
+    // Maps material urgency to the inherited task.urgency (1 = High, 2 = Medium, 3 = Low).
+    // Values not listed (e.g. a newly added choice) default to 2.
+    TASK_URGENCY_MAP: { critical: 1, high: 1, medium: 2, low: 3 },
+    HAZARD_TYPES: ['scaffolding', 'electrical', 'equipment', 'ppe', 'other'],
+    SEVERITIES: ['low', 'moderate', 'high', 'critical'],
+
+    initialize: function () {},
+
+    /**
+     * Dispatches a tool call by name using an explicit allowlist.
+     */
+    execute: function (toolName, siteId, dailyLogId, args) {
+        var self = this;
+        args = args || {};
+        var tools = {
+            create_material_request: function () {
+                return self.createMaterialRequest(siteId, dailyLogId, args);
+            },
+            create_safety_incident: function () {
+                return self.createSafetyIncident(siteId, dailyLogId, args);
+            },
+            update_log_summary: function () {
+                return self.updateLogSummary(siteId, dailyLogId, args.summary, args.delay_hours_to_add);
+            },
+        };
+        if (!toolName || !Object.prototype.hasOwnProperty.call(tools, toolName)) {
+            throw new Error('Unknown tool: ' + toolName);
+        }
+        return tools[toolName]();
+    },
+
+    /**
+     * Idempotent: if a request with the same daily_log + material_name exists it is updated,
+     * otherwise a new one is inserted. Returns { type, number, sys_id, action: 'created'|'updated' }.
+     */
+    createMaterialRequest: function (siteId, dailyLogId, args) {
+        args = args || {};
+        var materialName = String(args.material_name || '').trim();
+        if (!materialName) {
+            throw new Error('material_name is required');
+        }
+        var allowedUrgencies = this.getUrgencyChoices();
+        var fallbackUrgency = allowedUrgencies.indexOf('medium') > -1 ? 'medium' : allowedUrgencies[0];
+        var urgency = this._pick(args.urgency, allowedUrgencies, fallbackUrgency);
+        var taskUrgency = this.TASK_URGENCY_MAP.hasOwnProperty(urgency) ? this.TASK_URGENCY_MAP[urgency] : 2;
+
+        var gr = new GlideRecord(this.MREQ_TABLE);
+        gr.addQuery('daily_log', dailyLogId);
+        gr.addQuery('material_name', materialName);
+        gr.setLimit(1);
+        gr.query();
+        var isUpdate = gr.next();
+        if (!isUpdate) {
+            gr = new GlideRecord(this.MREQ_TABLE);
+            gr.initialize();
+            gr.setValue('daily_log', dailyLogId);
+            gr.setValue('material_name', materialName);
+        }
+
+        gr.setValue('site', siteId);
+        gr.setValue('quantity', String(args.quantity || ''));
+        gr.setValue(this.URGENCY_FIELD, urgency);
+        gr.setValue('urgency', taskUrgency);
+        if (args.estimated_cost !== undefined && args.estimated_cost !== null && args.estimated_cost !== '') {
+            var cost = parseFloat(args.estimated_cost);
+            if (!isNaN(cost)) {
+                gr.setValue('estimated_cost', cost);
+            }
+        }
+        gr.setValue('short_description', args.short_description || 'Material request: ' + materialName);
+
+        var sysId = isUpdate ? gr.update() : gr.insert();
+        if (!sysId) {
+            throw new Error('Material request ' + (isUpdate ? 'update' : 'insert') + ' failed: ' + gr.getLastErrorMessage());
+        }
+        return {
+            type: 'Material Request',
+            number: gr.getValue('number'),
+            sys_id: gr.getUniqueValue(),
+            action: isUpdate ? 'updated' : 'created',
+        };
+    },
+
+    /**
+     * Idempotent: if an incident with the same daily_log + hazard_type exists it is updated
+     * (including kb_sop), otherwise a new one is inserted.
+     * Returns { type, number, sys_id, kb_linked, action: 'created'|'updated' }.
+     */
+    createSafetyIncident: function (siteId, dailyLogId, args) {
+        args = args || {};
+        var hazardType = this._pick(args.hazard_type, this.HAZARD_TYPES, 'other');
+        var severity = this._pick(args.severity, this.SEVERITIES, 'moderate');
+        var keyword = String(args.sop_keyword || args.hazard_type || '').replace(/\^/g, ' ').trim();
+
+        var kbId = '';
+        if (keyword) {
+            var kb = new GlideRecord('kb_knowledge');
+            kb.addEncodedQuery('workflow_state=published^short_descriptionLIKE' + keyword + '^ORtextLIKE' + keyword);
+            kb.setLimit(1);
+            kb.query();
+            if (kb.next()) {
+                kbId = kb.getUniqueValue();
+            }
+        }
+
+        var gr = new GlideRecord(this.SFTY_TABLE);
+        gr.addQuery('daily_log', dailyLogId);
+        gr.addQuery('hazard_type', hazardType);
+        gr.setLimit(1);
+        gr.query();
+        var isUpdate = gr.next();
+        if (!isUpdate) {
+            gr = new GlideRecord(this.SFTY_TABLE);
+            gr.initialize();
+            gr.setValue('daily_log', dailyLogId);
+            gr.setValue('hazard_type', hazardType);
+        }
+
+        gr.setValue('site', siteId);
+        gr.setValue('severity', severity);
+        gr.setValue('short_description', args.short_description || 'Safety hazard: ' + hazardType);
+        gr.setValue('description', args.description || '');
+        if (kbId) {
+            gr.setValue('kb_sop', kbId);
+        }
+
+        var sysId = isUpdate ? gr.update() : gr.insert();
+        if (!sysId) {
+            throw new Error('Safety incident ' + (isUpdate ? 'update' : 'insert') + ' failed: ' + gr.getLastErrorMessage());
+        }
+        return {
+            type: 'Safety Incident',
+            number: gr.getValue('number'),
+            sys_id: gr.getUniqueValue(),
+            kb_linked: !gr.kb_sop.nil(),
+            action: isUpdate ? 'updated' : 'created',
+        };
+    },
+
+    /**
+     * Sets ai_summary and ai_status = processed. Delay hours are added to the site total only when
+     * the log was NOT already processed, so re-running triage never double-counts.
+     */
+    updateLogSummary: function (siteId, dailyLogId, summary, delayHoursToAdd) {
+        var log = new GlideRecord('x_2352311_siteop_0_daily_log');
+        if (!log.get(dailyLogId)) {
+            throw new Error('Daily log not found: ' + dailyLogId);
+        }
+        var alreadyProcessed = log.getValue('ai_status') === 'processed';
+
+        log.setValue('ai_summary', summary || '');
+        log.setValue('ai_status', 'processed');
+        if (!log.update()) {
+            throw new Error('Daily log update failed: ' + log.getLastErrorMessage());
+        }
+
+        var n = parseFloat(delayHoursToAdd);
+        var added = 0;
+        if (!alreadyProcessed && !isNaN(n) && n > 0) {
+            var site = new GlideRecord('x_2352311_siteop_0_site');
+            if (site.get(siteId)) {
+                var existing = parseFloat(site.getValue('total_delay_hours')) || 0;
+                site.setValue('total_delay_hours', existing + n);
+                site.update();
+                added = n;
+            }
+        }
+        return {
+            type: 'Log Summary',
+            sys_id: dailyLogId,
+            delay_added: added,
+            action: alreadyProcessed ? 'updated' : 'created',
+        };
+    },
+
+    /**
+     * Returns the active material urgency choice values from sys_choice (ordered by sequence),
+     * so new choices added on the instance are picked up without code changes.
+     */
+    getUrgencyChoices: function () {
+        var values = [];
+        var ch = new GlideRecord('sys_choice');
+        ch.addQuery('name', this.MREQ_TABLE);
+        ch.addQuery('element', this.URGENCY_FIELD);
+        ch.addQuery('language', 'en');
+        ch.addQuery('inactive', false);
+        ch.orderBy('sequence');
+        ch.query();
+        while (ch.next()) {
+            var v = String(ch.getValue('value') || '').toLowerCase().trim();
+            if (v && values.indexOf(v) === -1) {
+                values.push(v);
+            }
+        }
+        return values.length ? values : this.DEFAULT_URGENCIES.slice();
+    },
+
+    _pick: function (value, allowed, fallback) {
+        var v = String(value || '').toLowerCase().trim();
+        return allowed.indexOf(v) > -1 ? v : fallback;
+    },
+
+    type: 'SiteOpsToolRunner',
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 05:23:23</sys_created_on>
+        <sys_id>8e059b42902a47b4b0384046ec3aeff8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOpsToolRunner</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sys_script_include_8e059b42902a47b4b0384046ec3aeff8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 05:23:23</sys_updated_on>
+    </sys_script_include>
+</record_update>

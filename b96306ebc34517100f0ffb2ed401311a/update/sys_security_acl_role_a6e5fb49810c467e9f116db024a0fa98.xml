@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-15 09:14:40</sys_created_on>
+        <sys_id>a6e5fb49810c467e9f116db024a0fa98</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2352311_siteop_0_site.x_2352311_siteop_0.manager</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_security_acl display_value="x_2352311_siteop_0_site">4a48df9777624d21a742c91071fe09b7</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_a6e5fb49810c467e9f116db024a0fa98</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-15 09:14:40</sys_updated_on>
+        <sys_user_role display_value="x_2352311_siteop_0.manager" name="x_2352311_siteop_0.manager">a8111de228804710a8246da1040c1f22</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

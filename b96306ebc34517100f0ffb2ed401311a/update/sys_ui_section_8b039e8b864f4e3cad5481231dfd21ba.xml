@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Safety Incident" section_id="8b039e8b864f4e3cad5481231dfd21ba" sys_domain="global" table="x_2352311_siteop_0_safetyissue" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>af89851e588249ee9b4a025eef866e29</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>a65640fd592f4cd29e2bcd52e6dd46e6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>site</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>3f23f87d7278444c90e91c6eb24fdc89</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>daily_log</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>06f25dc2be6243ce96ddc41fc83a104e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>dc0284e4f1ad4fffb2fe5d1d498c00eb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assigned_to</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>816384d168fa42bf9686973a87befa58</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>1bd78e2ae71c4bd98df7151feb8210cf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>hazard_type</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>144507359df542a4825f09702cdaba99</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>severity</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>61e770b9078143559310179ea708315e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>kb_sop</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>377e20cf61204d6f8b63ddad133660f5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>780c01bfcca0472aaa5c022068439553</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>work_notes</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>d36ce2258f034546b1dc11572923f3d3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>short_description</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>6ff41d3688a8471bb303493f9d760df4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_id>0e7d1bf4d9064d85866fb46c5702ec6f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Safety Incident" display_value="Safety Incident" name="x_2352311_siteop_0_safetyissue" sys_domain="global" view="Default view">8b039e8b864f4e3cad5481231dfd21ba</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Safety Incident</caption>
+            <header>false</header>
+            <name>x_2352311_siteop_0_safetyissue</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-15 09:01:05</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>8b039e8b864f4e3cad5481231dfd21ba</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2352311_siteop_0_safetyissue</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+            <sys_update_name>sys_ui_section_8b039e8b864f4e3cad5481231dfd21ba</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-15 09:01:05</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

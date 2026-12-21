@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e9ca82ebc38517100f0ffb2ed401314e" extends="sys_import_set_row" label="Site Import Staging" max_length="40" name="x_2352311_siteop_0_site_import_staging" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=total_delay_hours" label="total_delay_hours" max_length="40" name="u_total_delay_hours" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=site_code" label="site_code" max_length="40" name="u_site_code" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=name" label="name" max_length="40" name="u_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=status" label="status" max_length="40" name="u_status" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=location" label="location" max_length="40" name="u_location" type="string"/>
+    </element>
+</database>

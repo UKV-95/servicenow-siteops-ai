@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="d5f77aee137a44bf975f6443edea871c" sys_domain="global" table="x_2352311_siteop_0_site" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 08:13:38</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>1b090bfe91a44205bc638aad5b02c6b9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2352311_siteop_0_site" name="x_2352311_siteop_0_site" sys_domain="global" view="Default view">d5f77aee137a44bf975f6443edea871c</sys_ui_form>
+            <sys_ui_section caption="Construction Site" display_value="Construction Site" name="x_2352311_siteop_0_site" sys_domain="global" view="Default view">eb6384bd52c849eea81e070b6c89f470</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 08:13:38</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2352311_siteop_0_site</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-15 09:01:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d5f77aee137a44bf975f6443edea871c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2352311_siteop_0_site</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+            <sys_update_name>sys_ui_form_sections_d5f77aee137a44bf975f6443edea871c</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-15 09:01:04</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

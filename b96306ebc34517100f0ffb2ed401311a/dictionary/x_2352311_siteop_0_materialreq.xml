@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="53012fa49f814fe99275d358a8cd1b2c" extends="task" label="Material Request" name="x_2352311_siteop_0_materialreq" type="collection">
+        <element label="Estimated Cost" name="estimated_cost" type="decimal"/>
+        <element label="Daily Log" name="daily_log" reference="x_2352311_siteop_0_daily_log" type="reference"/>
+        <element label="Material Name" mandatory="true" max_length="150" name="material_name" type="string"/>
+        <element label="Quantity" max_length="100" name="quantity" type="string"/>
+        <element label="Site" mandatory="true" name="site" reference="x_2352311_siteop_0_site" type="reference"/>
+        <element choice="1" default="medium" label="Material Urgency" name="material_urgency" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="3" value="critical"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+            </choice>
+        </element>
+    </element>
+</database>

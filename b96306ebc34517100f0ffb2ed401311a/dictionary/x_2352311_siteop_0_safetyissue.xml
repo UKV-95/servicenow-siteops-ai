@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="0bbf086995be466690b6b83dd4cf5058" extends="task" label="Safety Incident" name="x_2352311_siteop_0_safetyissue" type="collection">
+        <element choice="1" label="Hazard Type" name="hazard_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Other" sequence="4" value="other"/>
+                <element inactive_on_update="false" label="Electrical" sequence="1" value="electrical"/>
+                <element inactive_on_update="false" label="Equipment" sequence="2" value="equipment"/>
+                <element inactive_on_update="false" label="PPE" sequence="3" value="ppe"/>
+                <element inactive_on_update="false" label="Scaffolding" sequence="0" value="scaffolding"/>
+            </choice>
+        </element>
+        <element choice="1" label="Severity" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Moderate" sequence="1" value="moderate"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+                <element inactive_on_update="false" label="Critical" sequence="3" value="critical"/>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+            </choice>
+        </element>
+        <element label="KB SOP" name="kb_sop" reference="kb_knowledge" type="reference"/>
+        <element label="Site" mandatory="true" name="site" reference="x_2352311_siteop_0_site" type="reference"/>
+        <element label="Daily Log" name="daily_log" reference="x_2352311_siteop_0_daily_log" type="reference"/>
+    </element>
+</database>

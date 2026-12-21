@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+    var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$siteops-navy: #1E293B;
+$siteops-green: #16A34A;
+$siteops-amber: #F59E0B;
+$siteops-red: #DC2626;
+
+.siteops-kpis {
+  margin: 24px 0 8px;
+}
+
+.siteops-kpi-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.siteops-kpi-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: $siteops-navy;
+}
+
+.btn.btn-primary.siteops-cta {
+  background-color: $siteops-amber;
+  border-color: darken($siteops-amber, 8%);
+  color: $siteops-navy;
+  font-weight: 700;
+  margin-bottom: 8px;
+
+  &amp;:hover,
+  &amp;:focus {
+    background-color: darken($siteops-amber, 8%);
+    border-color: darken($siteops-amber, 14%);
+    color: $siteops-navy;
+  }
+
+  &amp;:focus {
+    outline: 3px solid $siteops-navy;
+    outline-offset: 2px;
+  }
+}
+
+.siteops-kpi-card {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.08);
+  border-left: 6px solid $siteops-navy;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  min-height: 112px;
+
+  &amp;.kpi-navy { border-left-color: $siteops-navy; .siteops-kpi-icon { color: $siteops-navy; } }
+  &amp;.kpi-green { border-left-color: $siteops-green; .siteops-kpi-icon { color: #15803D; } }
+  &amp;.kpi-amber { border-left-color: $siteops-amber; .siteops-kpi-icon { color: #B45309; } }
+  &amp;.kpi-red { border-left-color: $siteops-red; .siteops-kpi-icon { color: $siteops-red; } }
+}
+
+.siteops-kpi-icon {
+  font-size: 32px;
+  margin-right: 16px;
+  width: 40px;
+  text-align: center;
+}
+
+.siteops-kpi-value {
+  font-size: 2.4em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: $siteops-navy;
+}
+
+.siteops-kpi-label {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>KPI cards for active sites, processed logs, open material requests and open safety incidents, plus a CTA to submit a daily site log.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>siteops_kpi_cards</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SiteOps KPI Summary</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    /**
+     * Returns the record count for a table + encoded query using GlideAggregate COUNT.
+     */
+    function count(table, encodedQuery) {
+        var ga = new GlideAggregate(table);
+        if (encodedQuery) {
+            ga.addEncodedQuery(encodedQuery);
+        }
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) {
+            return parseInt(ga.getAggregate('COUNT'), 10) || 0;
+        }
+        return 0;
+    }
+
+    data.kpis = [
+        {
+            key: 'sites',
+            label: 'Active Sites',
+            value: count('x_2352311_siteop_0_site', 'status=active'),
+            icon: 'fa-building',
+            color: '#1E293B',
+            cssClass: 'kpi-navy'
+        },
+        {
+            key: 'logs',
+            label: 'Logs Processed',
+            value: count('x_2352311_siteop_0_daily_log', 'ai_status=processed'),
+            icon: 'fa-check-circle',
+            color: '#16A34A',
+            cssClass: 'kpi-green'
+        },
+        {
+            key: 'materials',
+            label: 'Open Material Requests',
+            value: count('x_2352311_siteop_0_materialreq', 'active=true'),
+            icon: 'fa-cubes',
+            color: '#F59E0B',
+            cssClass: 'kpi-amber'
+        },
+        {
+            key: 'safety',
+            label: 'Open Safety Incidents',
+            value: count('x_2352311_siteop_0_safetyissue', 'active=true'),
+            icon: 'fa-exclamation-triangle',
+            color: '#DC2626',
+            cssClass: 'kpi-red'
+        }
+    ];
+
+    data.producerUrl = '?id=sc_cat_item&sys_id=80c7506da0b243df957980392760d1ad';
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:17:57</sys_created_on>
+        <sys_id>5ba434ff4ee8491f8a43b543403f873d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOps KPI Summary</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sp_widget_5ba434ff4ee8491f8a43b543403f873d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:17:57</sys_updated_on>
+        <template><![CDATA[<section class="siteops-kpis" aria-labelledby="siteops-kpi-heading">
+  <div class="siteops-kpi-header">
+    <h2 id="siteops-kpi-heading" class="siteops-kpi-title">Site Operations Overview</h2>
+    <a class="btn btn-primary btn-lg siteops-cta"
+       ng-href="{{c.data.producerUrl}}"
+       role="button"
+       aria-label="Submit Daily Site Log">
+      <i class="fa fa-plus" aria-hidden="true"></i> Submit Daily Site Log
+    </a>
+  </div>
+
+  <div class="row" role="list">
+    <div class="col-xs-12 col-sm-6 col-md-3"
+         role="listitem"
+         ng-repeat="kpi in c.data.kpis track by kpi.key">
+      <div class="siteops-kpi-card" ng-class="kpi.cssClass"
+           aria-label="{{kpi.label}}: {{kpi.value}}">
+        <div class="siteops-kpi-icon" aria-hidden="true">
+          <i class="fa {{kpi.icon}}"></i>
+        </div>
+        <div class="siteops-kpi-body">
+          <div class="siteops-kpi-value" aria-hidden="true">{{kpi.value}}</div>
+          <h3 class="siteops-kpi-label">{{kpi.label}}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+]]></template>
+    </sp_widget>
+</record_update>

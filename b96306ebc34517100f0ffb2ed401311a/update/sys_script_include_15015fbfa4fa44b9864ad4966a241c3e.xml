@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2352311_siteop_0.SiteOpsAgentOrchestrator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Sends a daily site log to Gemini with function-calling tools, executes returned tool calls via SiteOpsToolRunner, and writes an AI log entry.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>SiteOpsAgentOrchestrator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var SiteOpsAgentOrchestrator = Class.create();
+SiteOpsAgentOrchestrator.prototype = {
+    GEMINI_BASE_URL: 'https://generativelanguage.googleapis.com/v1beta/models/',
+    DEFAULT_MODEL: 'gemini-3.5-flash-lite',
+    MODEL_PROPERTY: 'x_2352311_siteop_0.gemini_model',
+    API_KEY_PROPERTY: 'x_2352311_siteop_0.gemini_api_key',
+
+    _getEndpoint: function () {
+        var model = String(gs.getProperty(this.MODEL_PROPERTY, this.DEFAULT_MODEL) || this.DEFAULT_MODEL).trim();
+        return this.GEMINI_BASE_URL + encodeURIComponent(model) + ':generateContent';
+    },
+
+    // Transient Gemini errors that are retried (rate limit / server error / overloaded).
+    RETRYABLE_STATUSES: [429, 500, 503],
+    MAX_ATTEMPTS: 3,
+    RETRY_WAIT_MS: 2000,
+
+    /**
+     * POSTs the body to Gemini, retrying up to MAX_ATTEMPTS total on 429/500/503 with a
+     * RETRY_WAIT_MS pause between attempts.
+     * Returns { status, body, attempts, history: [httpStatus, ...] }.
+     */
+    _callGemini: function (apiKey, body) {
+        var payload = JSON.stringify(body);
+        var history = [];
+        var httpStatus = 0;
+        var rawBody = '';
+        for (var attempt = 1; attempt <= this.MAX_ATTEMPTS; attempt++) {
+            var r = new sn_ws.RESTMessageV2();
+            r.setHttpMethod('post');
+            r.setEndpoint(this._getEndpoint());
+            r.setRequestHeader('Content-Type', 'application/json');
+            r.setRequestHeader('x-goog-api-key', apiKey);
+            r.setRequestBody(payload);
+            r.setHttpTimeout(60000);
+
+            var resp = r.execute();
+            httpStatus = parseInt(resp.getStatusCode(), 10) || 0;
+            rawBody = String(resp.getBody() || '');
+            history.push(httpStatus);
+
+            if (this.RETRYABLE_STATUSES.indexOf(httpStatus) === -1 || attempt === this.MAX_ATTEMPTS) {
+                break;
+            }
+            gs.warn('SiteOpsAgentOrchestrator: Gemini HTTP ' + httpStatus + ' on attempt ' + attempt + '/' +
+                this.MAX_ATTEMPTS + ', retrying in ' + this.RETRY_WAIT_MS + ' ms');
+            this._wait(this.RETRY_WAIT_MS);
+        }
+        return { status: httpStatus, body: rawBody, attempts: history.length, history: history };
+    },
+
+    /**
+     * Pauses for ms milliseconds. gs.sleep() is not allowed in scoped applications
+     * ("Function sleep is not allowed in scope"), so this waits in-scope instead.
+     * Only used between retries in async/background contexts (business rule, scheduled job).
+     */
+    _wait: function (ms) {
+        var until = new Date().getTime() + ms;
+        while (new Date().getTime() < until) {
+            // intentional wait
+        }
+    },
+
+    SYSTEM_PROMPT:
+        'You are the SiteOps AI triage agent for construction site daily logs. Analyze the raw_notes. ' +
+        'Call create_material_request once for EVERY material shortage or material need mentioned. ' +
+        'Call create_safety_incident once for EVERY safety hazard mentioned. ' +
+        'ALWAYS call update_log_summary exactly once with a concise 2-sentence executive summary of the day, ' +
+        'and delay_hours_to_add equal to the delay hours reported (0 if none). ' +
+        'Use only the provided tools; return all function calls in a single response.',
+
+    initialize: function () {},
+
+    processLog: function (dailyLogSysId) {
+        var start = new Date().getTime();
+        var toolsCalled = [];
+        var recordsCreated = [];
+        var errors = [];
+        var rawBody = '';
+        var status = 'error';
+        var attempts = 0;
+        var httpHistory = [];
+
+        var log = new GlideRecord('x_2352311_siteop_0_daily_log');
+        if (!dailyLogSysId || !log.get(dailyLogSysId)) {
+            gs.error('SiteOpsAgentOrchestrator: daily log not found: ' + dailyLogSysId);
+            return { status: 'error', tools_called: [], records_created: [], errors: ['Daily log not found'] };
+        }
+
+        try {
+            var siteId = log.getValue('site');
+            var siteName = '';
+            var siteLocation = '';
+            var site = new GlideRecord('x_2352311_siteop_0_site');
+            if (siteId && site.get(siteId)) {
+                siteName = site.getValue('name') || '';
+                siteLocation = site.getValue('location') || '';
+            }
+
+            var apiKey = gs.getProperty(this.API_KEY_PROPERTY, '');
+            if (!apiKey) {
+                throw new Error('Gemini API key is not configured (system property ' + this.API_KEY_PROPERTY + ').');
+            }
+
+            var userText =
+                'Site: ' + siteName + ' (' + siteLocation + ')\n' +
+                'Log date: ' + (log.getValue('log_date') || '') + '\n' +
+                'Delay reported: ' + log.getDisplayValue('delay_occurred') +
+                ' (' + (log.getValue('delay_hours') || '0') + ' hours)\n' +
+                'Raw notes:\n' + (log.getValue('raw_notes') || '');
+
+            var body = {
+                systemInstruction: { parts: [{ text: this.SYSTEM_PROMPT }] },
+                contents: [{ role: 'user', parts: [{ text: userText }] }],
+                tools: [{ functionDeclarations: this._getFunctionDeclarations() }],
+                toolConfig: {
+                    functionCallingConfig: {
+                        mode: 'ANY',
+                        allowedFunctionNames: ['create_material_request', 'create_safety_incident', 'update_log_summary'],
+                    },
+                },
+            };
+
+            var geminiCall = this._callGemini(apiKey, body);
+            attempts = geminiCall.attempts;
+            httpHistory = geminiCall.history;
+            rawBody = geminiCall.body;
+            if (geminiCall.status != 200) {
+                throw new Error('Gemini HTTP ' + geminiCall.status + ' after ' + geminiCall.attempts + ' attempt(s): ' +
+                    rawBody.substring(0, 500));
+            }
+
+            var parsed = JSON.parse(rawBody);
+            var parts = [];
+            if (parsed && parsed.candidates && parsed.candidates.length > 0 &&
+                parsed.candidates[0].content && parsed.candidates[0].content.parts) {
+                parts = parsed.candidates[0].content.parts;
+            }
+
+            var calls = [];
+            for (var i = 0; i < parts.length; i++) {
+                if (parts[i] && parts[i].functionCall && parts[i].functionCall.name) {
+                    calls.push({ name: parts[i].functionCall.name, args: parts[i].functionCall.args || {} });
+                }
+            }
+
+            var runner = new x_2352311_siteop_0.SiteOpsToolRunner();
+            var successCount = 0;
+            var summaryDone = false;
+            for (var c = 0; c < calls.length; c++) {
+                var call = calls[c];
+                try {
+                    var result = runner.execute(call.name, siteId, dailyLogSysId, call.args);
+                    toolsCalled.push(call.name);
+                    successCount++;
+                    if (call.name === 'update_log_summary') {
+                        summaryDone = true;
+                        recordsCreated.push('Log Summary' + (result && result.action === 'updated' ? ' (updated)' : ''));
+                    } else if (result) {
+                        // Tool runner upserts; mark re-run updates so the audit log shows no duplicates were created.
+                        recordsCreated.push(
+                            result.type + ' ' + (result.number || '') + (result.action === 'updated' ? ' (updated)' : '')
+                        );
+                    }
+                } catch (toolErr) {
+                    errors.push(call.name + ': ' + (toolErr && toolErr.message ? toolErr.message : String(toolErr)));
+                }
+            }
+
+            if (calls.length === 0) {
+                errors.push('Gemini returned no function calls');
+            }
+
+            if (successCount === 0) {
+                status = 'error';
+                this._markFailed(dailyLogSysId);
+            } else if (errors.length === 0 && summaryDone) {
+                status = 'success';
+            } else {
+                status = 'partial';
+            }
+        } catch (e) {
+            status = 'error';
+            var msg = e && e.message ? e.message : String(e);
+            errors.push(msg);
+            gs.error('SiteOpsAgentOrchestrator: processing failed for daily log ' + dailyLogSysId + ': ' + msg);
+            this._markFailed(dailyLogSysId);
+        }
+
+        this._writeAiLog(dailyLogSysId, toolsCalled, recordsCreated, new Date().getTime() - start, status, rawBody, errors,
+            attempts, httpHistory);
+
+        return {
+            status: status,
+            tools_called: toolsCalled,
+            records_created: recordsCreated,
+            errors: errors,
+            attempts: attempts,
+            http_history: httpHistory,
+        };
+    },
+
+    _markFailed: function (dailyLogSysId) {
+        try {
+            var gr = new GlideRecord('x_2352311_siteop_0_daily_log');
+            // Never downgrade an already-processed log: a failed re-run (e.g. Gemini 503) must keep the
+            // previous successful output, and updateLogSummary relies on 'processed' to avoid
+            // double-counting delay hours on the next successful re-run.
+            if (gr.get(dailyLogSysId) && gr.getValue('ai_status') !== 'processed') {
+                gr.setValue('ai_status', 'failed');
+                gr.update();
+            }
+        } catch (e) {
+            gs.error('SiteOpsAgentOrchestrator: could not mark daily log failed: ' + (e && e.message ? e.message : e));
+        }
+    },
+
+    _writeAiLog: function (dailyLogSysId, toolsCalled, recordsCreated, elapsedMs, status, rawBody, errors, attempts, httpHistory) {
+        try {
+            var attemptLine = attempts ? 'ATTEMPTS: ' + attempts + ' (HTTP ' + (httpHistory || []).join(' -> ') + ')\n' : '';
+            var raw = attemptLine + (rawBody || '') + (errors && errors.length ? '\nERRORS: ' + errors.join('; ') : '');
+            var aiLog = new GlideRecord('x_2352311_siteop_0_ai_log');
+            aiLog.initialize();
+            aiLog.setValue('daily_log', dailyLogSysId);
+            aiLog.setValue('tools_called', toolsCalled.join(', ').substring(0, 500));
+            aiLog.setValue('records_created', recordsCreated.join(', ').substring(0, 1000));
+            aiLog.setValue('execution_time_ms', elapsedMs);
+            aiLog.setValue('status', status);
+            aiLog.setValue('attempts', attempts || 0);
+            aiLog.setValue('raw_response', raw.substring(0, 7900));
+            if (!aiLog.insert()) {
+                gs.error('SiteOpsAgentOrchestrator: AI log insert failed: ' + aiLog.getLastErrorMessage());
+            }
+        } catch (e) {
+            gs.error('SiteOpsAgentOrchestrator: AI log write error: ' + (e && e.message ? e.message : e));
+        }
+    },
+
+    _getFunctionDeclarations: function () {
+        return [
+            {
+                name: 'create_material_request',
+                description: 'Create a material request for a material shortage or material need mentioned in the log.',
+                parameters: {
+                    type: 'object',
+                    properties: {
+                        material_name: { type: 'string', description: 'Name of the material needed' },
+                        quantity: { type: 'string', description: 'Quantity needed, including units' },
+                        urgency: {
+                            type: 'string',
+                            // Read live from sys_choice so new urgency levels reach the AI without code changes.
+                            enum: new x_2352311_siteop_0.SiteOpsToolRunner().getUrgencyChoices(),
+                            description: 'Urgency of the request',
+                        },
+                        estimated_cost: { type: 'number', description: 'Estimated cost, if known' },
+                        short_description: { type: 'string', description: 'Short description of the request' },
+                    },
+                    required: ['material_name', 'urgency'],
+                },
+            },
+            {
+                name: 'create_safety_incident',
+                description: 'Create a safety incident for a safety hazard mentioned in the log.',
+                parameters: {
+                    type: 'object',
+                    properties: {
+                        hazard_type: {
+                            type: 'string',
+                            enum: ['scaffolding', 'electrical', 'equipment', 'ppe', 'other'],
+                            description: 'Category of hazard',
+                        },
+                        severity: {
+                            type: 'string',
+                            enum: ['low', 'moderate', 'high', 'critical'],
+                            description: 'Severity of the hazard',
+                        },
+                        short_description: { type: 'string', description: 'Short description of the hazard' },
+                        description: { type: 'string', description: 'Detailed description of the hazard' },
+                        sop_keyword: {
+                            type: 'string',
+                            description: 'A keyword to find the relevant SOP knowledge article',
+                        },
+                    },
+                    required: ['hazard_type', 'severity', 'short_description'],
+                },
+            },
+            {
+                name: 'update_log_summary',
+                description: 'Write the executive summary for the daily log and report delay hours to add to the site total.',
+                parameters: {
+                    type: 'object',
+                    properties: {
+                        summary: { type: 'string', description: 'Concise 2-sentence executive summary of the day' },
+                        delay_hours_to_add: {
+                            type: 'number',
+                            description: 'Delay hours reported for the day (0 if none)',
+                        },
+                    },
+                    required: ['summary'],
+                },
+            },
+        ];
+    },
+
+    BRIEFING_SYSTEM_PROMPT:
+        'You are the SiteOps AI morning briefing assistant for a construction site manager. ' +
+        'Produce a concise, prioritized morning briefing (max ~150 words) as plain text: ' +
+        '1) Top priorities (critical/high safety issues first, then urgent or costly material requests awaiting action), ' +
+        "2) Yesterday's progress and delays, 3) Recommended actions for today. Use record numbers. " +
+        'If there is nothing pending, say so briefly.',
+
+    /**
+     * Generates a Gemini-written morning briefing for one site.
+     * Returns { status, site_id, site_name, site_manager, briefing, counts: {safety, materials, logs}, error }.
+     * If the site has no open safety issues, no pending material requests and no logs in the last 48h,
+     * a short "No open items" briefing is returned WITHOUT calling Gemini (saves an API call).
+     */
+    generateDailyBriefing: function (siteSysId) {
+        var result = {
+            status: 'error',
+            site_id: siteSysId || '',
+            site_name: '',
+            site_manager: '',
+            briefing: '',
+            counts: { safety: 0, materials: 0, logs: 0 },
+            error: '',
+        };
+
+        try {
+            var site = new GlideRecord('x_2352311_siteop_0_site');
+            if (!siteSysId || !site.get(siteSysId)) {
+                result.error = 'Site not found: ' + siteSysId;
+                return result;
+            }
+            result.site_name = site.getValue('name') || '';
+            result.site_manager = site.getValue('site_manager') || '';
+            var siteLocation = site.getValue('location') || '';
+
+            // --- Active safety incidents (critical/high first) ---
+            var sevRank = { critical: 0, high: 1, moderate: 2, low: 3 };
+            var safety = [];
+            var si = new GlideRecord('x_2352311_siteop_0_safetyissue');
+            si.addQuery('site', siteSysId);
+            si.addQuery('active', true);
+            si.orderBy('severity');
+            si.setLimit(20);
+            si.query();
+            while (si.next()) {
+                safety.push({
+                    rank: sevRank.hasOwnProperty(si.getValue('severity')) ? sevRank[si.getValue('severity')] : 9,
+                    line:
+                        '- ' + si.getValue('number') + ' [' + (si.getDisplayValue('severity') || 'n/a') + ', ' +
+                        (si.getDisplayValue('hazard_type') || 'n/a') + ', ' + (si.getDisplayValue('state') || '') + '] ' +
+                        (si.getValue('short_description') || '') +
+                        (si.getValue('kb_sop') ? ' (SOP: ' + si.getDisplayValue('kb_sop') + ')' : ''),
+                });
+            }
+            safety.sort(function (a, b) {
+                return a.rank - b.rank;
+            });
+            var safetyLines = [];
+            for (var s = 0; s < safety.length; s++) {
+                safetyLines.push(safety[s].line);
+            }
+
+            // --- Pending (active) material requests ---
+            var materialLines = [];
+            var mr = new GlideRecord('x_2352311_siteop_0_materialreq');
+            mr.addQuery('site', siteSysId);
+            mr.addQuery('active', true);
+            mr.orderByDesc('sys_created_on');
+            mr.setLimit(20);
+            mr.query();
+            while (mr.next()) {
+                materialLines.push(
+                    '- ' + mr.getValue('number') + ' ' + (mr.getValue('material_name') || '') +
+                    ' qty ' + (mr.getValue('quantity') || 'n/a') +
+                    ', urgency ' + (mr.getDisplayValue('material_urgency') || 'n/a') +
+                    ', est. cost ' + (mr.getValue('estimated_cost') || 'n/a') +
+                    ', state ' + (mr.getDisplayValue('state') || '') +
+                    ', approval ' + (mr.getDisplayValue('approval') || '')
+                );
+            }
+
+            // --- Daily logs created in the last 48 hours ---
+            var since = new GlideDateTime();
+            since.addSeconds(-48 * 60 * 60);
+            var logLines = [];
+            var dl = new GlideRecord('x_2352311_siteop_0_daily_log');
+            dl.addQuery('site', siteSysId);
+            dl.addQuery('sys_created_on', '>=', since.getValue());
+            dl.orderByDesc('sys_created_on');
+            dl.setLimit(10);
+            dl.query();
+            while (dl.next()) {
+                var summary = dl.getValue('ai_summary');
+                if (!summary) {
+                    summary = String(dl.getValue('raw_notes') || '').substring(0, 300);
+                }
+                logLines.push(
+                    '- ' + dl.getValue('number') + ' (' + (dl.getValue('log_date') || '') + ')' +
+                    (dl.getValue('delay_occurred') == '1' || dl.getValue('delay_occurred') == 'true'
+                        ? ' DELAY ' + (dl.getValue('delay_hours') || '0') + 'h'
+                        : ' no delay') +
+                    ': ' + summary
+                );
+            }
+
+            result.counts = { safety: safetyLines.length, materials: materialLines.length, logs: logLines.length };
+
+            if (!safetyLines.length && !materialLines.length && !logLines.length) {
+                result.status = 'success';
+                result.briefing =
+                    'Good morning. ' + result.site_name + ': no open safety incidents, no pending material requests ' +
+                    'and no daily logs in the last 48 hours. No open items - consider submitting today\'s site log.';
+                return result;
+            }
+
+            var apiKey = gs.getProperty(this.API_KEY_PROPERTY, '');
+            if (!apiKey) {
+                result.error = 'Gemini API key is not configured (system property ' + this.API_KEY_PROPERTY + ').';
+                return result;
+            }
+
+            var userText =
+                'Site: ' + result.site_name + ' (' + siteLocation + ')\n' +
+                'Date: ' + new GlideDateTime().getDisplayValue() + '\n\n' +
+                'ACTIVE SAFETY INCIDENTS (' + safetyLines.length + '):\n' + (safetyLines.join('\n') || 'None') + '\n\n' +
+                'PENDING MATERIAL REQUESTS (' + materialLines.length + '):\n' + (materialLines.join('\n') || 'None') + '\n\n' +
+                'DAILY LOGS LAST 48H (' + logLines.length + '):\n' + (logLines.join('\n') || 'None');
+
+            var body = {
+                systemInstruction: { parts: [{ text: this.BRIEFING_SYSTEM_PROMPT }] },
+                contents: [{ role: 'user', parts: [{ text: userText }] }],
+            };
+
+            var geminiCall = this._callGemini(apiKey, body);
+            result.attempts = geminiCall.attempts;
+            var rawBody = geminiCall.body;
+            if (geminiCall.status != 200) {
+                result.error = 'Gemini HTTP ' + geminiCall.status + ' after ' + geminiCall.attempts + ' attempt(s): ' +
+                    rawBody.substring(0, 500);
+                return result;
+            }
+
+            var parsed = JSON.parse(rawBody);
+            var texts = [];
+            if (parsed && parsed.candidates && parsed.candidates.length > 0 &&
+                parsed.candidates[0].content && parsed.candidates[0].content.parts) {
+                var parts = parsed.candidates[0].content.parts;
+                for (var p = 0; p < parts.length; p++) {
+                    if (parts[p] && parts[p].text) {
+                        texts.push(parts[p].text);
+                    }
+                }
+            }
+            var briefing = String(texts.join('\n')).trim();
+            if (!briefing) {
+                result.error = 'Gemini returned an empty briefing';
+                return result;
+            }
+
+            result.status = 'success';
+            result.briefing = briefing;
+        } catch (e) {
+            result.status = 'error';
+            result.error = e && e.message ? e.message : String(e);
+            gs.error('SiteOpsAgentOrchestrator: briefing failed for site ' + siteSysId + ': ' + result.error);
+        }
+        return result;
+    },
+
+    type: 'SiteOpsAgentOrchestrator',
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 05:23:22</sys_created_on>
+        <sys_id>15015fbfa4fa44b9864ad4966a241c3e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SiteOpsAgentOrchestrator</sys_name>
+        <sys_package display_value="SiteOps AI" source="x_2352311_siteop_0">b96306ebc34517100f0ffb2ed401311a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SiteOps AI">b96306ebc34517100f0ffb2ed401311a</sys_scope>
+        <sys_update_name>sys_script_include_15015fbfa4fa44b9864ad4966a241c3e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 05:23:22</sys_updated_on>
+    </sys_script_include>
+</record_update>
