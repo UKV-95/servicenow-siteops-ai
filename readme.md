@@ -68,7 +68,7 @@ flowchart TD
 
 > Add your captured PDI screenshots to `docs/screenshots/` to render them below:
 
-- **SiteOps Portal Dashboard (`/siteops`):** `docs/screenshots/01-portal-dashboard.png`
-- **Daily Site Log AI Triage & Related Lists:** `docs/screenshots/02-dlog-ai-triage.png`
-- **Manager Approval in Flow Designer / Portal:** `docs/screenshots/03-manager-approval.png`
-- **8:00 AM AI Daily Manager Briefing (`sys_email`):** `docs/screenshots/04-daily-briefing.png`
+- **SiteOps Portal Dashboard (`/siteops`):** `(https://drive.google.com/file/d/1Nw_T73HMqEpveNLxE8B_4b1yUAHeX39u/view?usp=sharing)`
+- **Daily Site Log AI Triage & Related Lists:** `(https://drive.google.com/file/d/1C0sByVqRHmBxtpZViLsQtBbO2q3SqSuu/view?usp=sharing)`
+- **Manager Approval in Flow Designer / Portal:** `(https://drive.google.com/file/d/1Ji3BldW2ti_S23kciQLhh4ygfgPZ_dlv/view?usp=sharing)`
+- **8:00 AM AI Daily Manager Briefing (`sys_email`):** `(https://drive.google.com/file/d/1ihvpkzOZ3n4kwINkge5IXrqbmXmUrxYm/view?usp=sharing)`
